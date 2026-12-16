@@ -25,6 +25,14 @@ include::rc_suse-virtualization_everpure-portworx_supermicro_tna-topology-vars.a
 = {doctitle}: {docsubtitle}
 
 
+== Key takeaways
+
+* **High availability at the edge without three-node costs**: Traditional high availability requires three full storage nodes for quorum.  This becomes prohibitively expensive across distributed edge sites.  This topology solves this by pairing two full storage nodes with a lightweight arbiter node, resulting in 25-35% infrastructure cost savings.
+
+* **Unified platform for VMs and containers**: Managing separate infrastructure stacks for VMs and containerized workloads duplicates operational overhead, licensing costs, and training requirements.  Combining SUSE Virtualization with Portworx Enterprise by Everpure delivers a unified management platform with consistent storage across workloads.
+
+* **Proven resilience at the edge**: Supermicro Compact Edge Servers handle resource-restricted environments reliably.  Live migration keeps VMs and containers running during single node failures.  And, SUSE Linux Micro adds stability and security with a read-only root file system.
+
 
 == Introduction
 
@@ -35,10 +43,9 @@ addresses these challenges by providing a consolidated architecture that runs bo
 unified platform, at the edge. This eliminates the separate infrastructure stacks traditional approaches require, reducing costs, 
 operational overhead, and governance complexity while maintaining resilience and scalability.
 
-This document presents a validated reference architecture that combines {svirt-long}, {px-long}, and {smss-long} technologies to 
+This document presents a validated reference architecture that combines {svirt-website}[{svirt-long}], {pxe-website}[{pxe-long}], and {smss-website}[{smss-long}] technologies to
 support modern edge use cases. By leveraging a Two-Node with Arbiter (TNA) topology, the solution delivers high availability 
 using only two primary nodes and a lightweight arbiter node, reducing infrastructure requirements without compromising business continuity.
-
 
 
 === Scope
@@ -47,8 +54,8 @@ This document provides a validated, reference design for deploying {svirt-long} 
 It describes the overall solution architecture and explains how the core components work together to support both virtualized and containerized workloads in edge and far-edge environments.
 It is intended to serve as a practical framework that organizations can use to implement a consistent, resilient, and cost-efficient platform tailored to their specific operational needs.
 
-This reference design was validated with {svirt-long} (Harvester) {svirt-version1}, {pxe-long} {pxe-version1}, and {smss-long} ({smss403}).
-The design and implementation guidance, however, should require little to no modification to apply to newer versions and models.
+This reference design has been validated with {svirt-long} (Harvester) {svirt-version1} through {svirt-version2}, {pxe-long} {pxe-version1} through {pxe-version2}, and {smss-long} ({smss403}).
+This guidance should require little to no modification for newer versions and models.
 
 
 === Audience
@@ -952,7 +959,7 @@ Lifecycle management helps ensure that Portworx kernel components remain compati
 For supported upgrade paths, compatibility requirements, and operational guidance, refer to the following documentation:
 
 * {svirt-long} Documentation: {svirt-docs}
-* {pxe-long} Documentation: {pxe-website}
+* {pxe-long} Documentation: {pxe-docs}
 
 
 == Summary
@@ -1008,17 +1015,12 @@ For edge environments, maintain an out-of-band management path (IPMI/BMC) to eac
 --
 
 
-== References
-// = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
-// Provide a list of the references used in this document.
-// Use variables to simplify future updates, such as:
-// * {ref-url}[Reference title]
-// = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
+== Resources
 
-* SUSE Virtualization Documentation {svirt-website}
-* Portworx Enterprise Documentation {pxe-website}
+* SUSE Virtualization Documentation {svirt-docs}
+* Portworx Enterprise Documentation {pxe-docs}
 * Portworx Central (Operator/StorageCluster manifest generation){pxe-central}
-* RKE2 Documentation {rke2-website}
+* RKE2 Documentation {rke2-docs}
 * openSUSE Augeas RPM Repository {OSUSE-Augeas-Repo}
 
 
